@@ -274,11 +274,9 @@ import { loadWallet, getProvider } from "@radial/sdk/node";   // sub-path entry
 const client = RadialClient.fromProvider(getProvider());
 ```
 
-Or:
-
-```ts
-const client = RadialClient.load();   // Node-only — lazy-requires node-wallet
-```
+Note: there is no synchronous `RadialClient.load()` — ESM does not allow lazy
+`require()` of a Node-only module from a browser-safe entry. Always use
+`fromProvider(getProvider())` in Node CLIs.
 
 ## State account types
 

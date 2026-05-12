@@ -9,6 +9,7 @@ import {
   getNativeStakeBucket,
 } from "../src/readers";
 import { findHubPda, findNativeStakeVaultPda } from "../src/pdas";
+import { getProvider } from "../src/node-wallet";
 
 dotenv.config();
 
@@ -18,7 +19,7 @@ async function main(): Promise<void> {
     process.exit(1);
   }
   const mint = new PublicKey(process.env.HUB_MINT);
-  const client = RadialClient.load();
+  const client = RadialClient.fromProvider(getProvider());
   const hub = await getHub(client, mint);
 
   const [hubPda] = findHubPda(mint, client.programId);

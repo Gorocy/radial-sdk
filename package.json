@@ -1,9 +1,10 @@
 {
   "name": "@radial/sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "TypeScript SDK for Radial Market Maker — Solana DEX with star topology (every token pairs with SOL, virtual netting cross-swaps).",
   "license": "MIT",
-  "type": "commonjs",
+  "type": "module",
+  "sideEffects": false,
   "main": "./src/index.ts",
   "types": "./src/index.ts",
   "exports": {

@@ -5,7 +5,7 @@ import { getHub } from "../src/readers";
 import { keeperRebalanceIx } from "../src/keeper";
 import { findHubPda } from "../src/pdas";
 import { getConnection } from "../src/connection";
-import { loadWallet } from "../src/node-wallet";
+import { loadWallet, getProvider } from "../src/node-wallet";
 
 dotenv.config();
 
@@ -51,7 +51,7 @@ async function tick(client: RadialClient): Promise<void> {
 }
 
 async function main(): Promise<void> {
-  const client = RadialClient.load();
+  const client = RadialClient.fromProvider(getProvider());
   console.log(
     `Keeper started, cluster=${process.env.CLUSTER ?? "localnet"} mint=${HUB_MINT.toBase58()} interval=${INTERVAL_MS}ms`
   );

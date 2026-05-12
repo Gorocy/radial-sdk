@@ -1,6 +1,6 @@
 // Browser-safe RadialClient. The constructor takes an injected wallet + connection
-// (frontend wallet adapter pattern). The static `.load()` method is Node-only
-// — to avoid pulling `fs` into the frontend bundle, it is lazy-required.
+// (frontend wallet adapter pattern). For Node CLI use, build the provider via
+// `getProvider()` from `@radial/sdk/node` and pass `RadialClient.fromProvider(...)`.
 
 import * as anchor from "@coral-xyz/anchor";
 import { Connection, PublicKey } from "@solana/web3.js";
@@ -75,16 +75,4 @@ export class RadialClient {
     return new RadialClient({ provider, programId });
   }
 
-  /// Node CLI factory — lazy import of `node-wallet.ts` so we do NOT pull fs
-  /// into the browser bundle. Throws if called in an environment without Node fs.
-  static load(): RadialClient {
-    if (typeof process === "undefined" || !(process as any).versions?.node) {
-      throw new Error(
-        "RadialClient.load() is Node-only. In the browser use RadialClient.fromWallet(connection, walletAdapter).",
-      );
-    }
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
-    const { getProvider } = require("./node-wallet");
-    return new RadialClient({ provider: getProvider() });
-  }
 }

@@ -9,12 +9,12 @@ import { RadialClient } from "../src/client";
 import { initializeIx } from "../src/admin";
 import { findHubPda } from "../src/pdas";
 import { getConnection } from "../src/connection";
-import { loadWallet } from "../src/node-wallet";
+import { loadWallet, getProvider } from "../src/node-wallet";
 
 dotenv.config();
 
 async function main(): Promise<void> {
-  const client = RadialClient.load();
+  const client = RadialClient.fromProvider(getProvider());
   const wallet = loadWallet();
   const conn = getConnection();
 

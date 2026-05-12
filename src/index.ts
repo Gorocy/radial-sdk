@@ -16,8 +16,9 @@
 // const sig = await wallet!.sendTransaction(new Transaction().add(ix), connection);
 // ```
 //
-// Node CLI (scripts): import `RadialClient.load()` or `./node-wallet`
+// Node CLI (scripts): import `getProvider` from `@radial/sdk/node`
 // — ONLY in a Node environment (loadWallet uses fs/os/path).
+// Then call `RadialClient.fromProvider(getProvider())`.
 
 export type { RadialDex } from "./idl/radial_dex";
 
